@@ -227,7 +227,8 @@ function visitarLugar(l) {
 }
 function postaisHTML() {
   if (!albumAberto()) return `<h3>📸 Álbum de memórias</h3><div class="box warn small">🔒 Complete a <b>missão especial 💛</b> da agenda para abrir o álbum.</div>`;
-  return `<h3>📸 Álbum de memórias (${S.postais.length + 1}/${PONTOS.length + 1})</h3><div class="postais"><button class="postal on memo" id="memPacoti"><span>💛</span><b>Foz do Rio Pacoti</b><small>toque para relembrar</small></button>${PONTOS.map(l => S.postais.includes(l.id)
+  const ldv = ldvFeita() ? '<button class="postal on memo" id="memLDV"><span>🍕</span><b>Pizza na Casa LDV</b><small>toque para relembrar</small></button>' : '';
+  return `<h3>📸 Álbum de memórias (${S.postais.length + 1 + (ldv ? 1 : 0)}/${PONTOS.length + 2})</h3><div class="postais"><button class="postal on memo" id="memPacoti"><span>💛</span><b>Foz do Rio Pacoti</b><small>toque para relembrar</small></button>${ldv}${PONTOS.map(l => S.postais.includes(l.id)
     ? `<div class="postal on"><span>${l.icon}</span><b>${l.nome}</b><small>${l.regiao}</small></div>`
     : `<div class="postal"><span>❔</span><b>???</b><small>${l.regiao}</small></div>`).join('')}</div>`;
 }

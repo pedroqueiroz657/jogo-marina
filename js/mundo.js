@@ -46,6 +46,8 @@ function mundoDefaults() {
     dicaSalario: false, dicaBrecho: false, novidadeSalario: 0,
     postais: [],   // cartões-postais dos lugares visitados (js/lugares.js)
     missoes: {}, avisoPacoti: false,   // missões especiais (js/missoes.js)
+    avisoLDV: false, pedroSegue: false,   // missão da Casa LDV e o Pedro sempre por perto
+    avaliadas: [],                     // ids das datas avaliadas pelo celular (js/nossos-lugares.js)
   };
 }
 // Recebe qualquer save antigo e devolve no formato atual, sem perder nada.
@@ -579,6 +581,7 @@ function openMenu() {
   m.querySelector('#season').onclick = openEstacao;
   m.querySelector('#visual').onclick = openVisual;
   const mem = m.querySelector('#memPacoti'); if (mem) mem.onclick = () => openMemoriaPacoti(false);
+  const memL = m.querySelector('#memLDV'); if (memL) memL.onclick = () => openMemoriaLDV(false);
   let armed = false;
   m.querySelector('#reset').onclick = e => {
     if (!armed) { armed = true; e.target.textContent = 'Toque de novo para apagar tudo'; return; }

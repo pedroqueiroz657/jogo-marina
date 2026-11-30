@@ -71,7 +71,7 @@ const ROADS = [
   [[25, 47], [30, 55], [36, 60], [40, 61]],
   [[46, 43], [56, 42], [66, 40]],
   // ruas de Fortaleza
-  [[33, 16.5], [55, 16.5]], [[33, 19.5], [55, 19.5]], [[33, 22.5], [55, 22.5]],
+  [[22.5, 16.5], [55, 16.5]], [[22.5, 19.5], [55, 19.5]], [[22.5, 22.5], [55, 22.5]],
   [[36.5, 13], [36.5, 23]], [[40.5, 14], [40.5, 23]], [[44.5, 13], [44.5, 23]], [[51.5, 15], [51.5, 23]],
 ];
 
@@ -112,6 +112,7 @@ function genMap() {
       else if (cy > 55.6 + n * 1.2 && cx > 26 && cx < 56) t = T.SERRA;
       if (d < 4.2 + n * 1.5 && (cx < 35 || cx > 58)) t = T.DUNE;
       if (cx > 32.5 && cx < 55.5 && cy < 23.5) t = T.CITY;   // Fortaleza (Centro a oeste)
+      if (cx > 22.5 && cx < 33 && cy > 16.5 && cy < 22.5) t = T.CITY;   // bairro a oeste do Centro: casa da Marina e restaurantes (nossos-lugares.js)
       if (cx > 63 && cx < 80 && d >= 1.1 && d < 2.3) t = T.CLIFF;
       if (d < 1.2) t = T.SAND;
     }
@@ -457,6 +458,7 @@ function placeObjects(get) {
     const w = dW(spr), h = dH(spr);
     decos.push({ spr, w, h, x: Math.round(px - w / 2), y: py - h, by: py, tx: Math.floor(px / TILE), ty: Math.floor((py - 1) / TILE), dry });
   }
+  nlMontar();   // casa da Marina e restaurantes do mapa do Pedro nos quarteirões livres (nossos-lugares.js)
 }
 
 // =====================================================================
@@ -530,6 +532,7 @@ function setInputMode(m) {
 const keys = {};
 const joy = { active: false, id: null, ox: 0, oy: 0, dx: 0, dy: 0 };
 addEventListener('keydown', e => {
+  if (e.target && e.target.closest && e.target.closest('input, textarea, select')) return;   // digitando no celular ou no backup
   const k = e.key.toLowerCase();
   setInputMode('desk');
   keys[k] = true;
@@ -539,6 +542,7 @@ addEventListener('keydown', e => {
   if (k === 'm' && !uiBusy()) openMap();
   if (k === 'g' && !uiBusy()) openMenu();
   if (k === 'v' && !uiBusy()) openVisual();
+  if (k === 'c' && !uiBusy()) openCelular();
   if ((k === 'j' || k === 'tab') && !uiBusy()) { e.preventDefault(); openAgenda(); }
 });
 addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
@@ -651,6 +655,7 @@ function updateHUD() {
   const pend = tasks().filter(t => !t.done).length;
   $('#agendaBadge').textContent = pend; $('#agendaBadge').hidden = pend === 0;
   $('#btnAgenda').classList.toggle('alert', S.fires.length > 0);
+  celularHUD();
 }
 function addStats(fx) {
   for (const k in fx) S.stats[k] = clamp(S.stats[k] + fx[k], 0, 100);
@@ -697,6 +702,7 @@ function tasks() {
   tasksMundo(out);
   lojaTasks(out);
   missaoTasks(out);
+  celularTasks(out);
   if (!S.quizDone) out.push({ icon: '🎓', txt: 'Conversar com a Profa. Iracema na UFC', where: 'Fortaleza', go: { x: 41 * TILE + 8, y: 22 * TILE + 8 }, done: false, optional: true });
   return out;
 }
@@ -947,6 +953,7 @@ function interactables() {
   lojaInteractables(out);
   lugaresInteractables(out);
   missaoInteractables(out);
+  celularInteractables(out);
   return out;
 }
 function talkTo(n) {
@@ -1030,6 +1037,7 @@ function update(dt) {
     if (Math.random() < 0.05) save();
   }
   if ($('#title').hidden) mundoUpdate(dt);
+  missaoUpdate(dt);
   atualizarObjetivo();
   for (let i = parts.length - 1; i >= 0; i--) { const p = parts[i]; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 120 * dt; p.life -= dt; if (p.life <= 0) parts.splice(i, 1); }
 }
@@ -1172,6 +1180,8 @@ function startGame(fresh) {
   $('#title').hidden = true; $('#hud').hidden = false; $('#controls').hidden = false;
   msgQ.length = 0; rebuildFireSet();
   vestirMarina();
+  nlMontar(); PF.on = false;
+  if (celularLiberado()) nlCarregar();
   if (S.introDone) { mostrarAusencia(progressoAusencia()); mostrarNovidadeSalario(); }
   else { S.lastSeen = Date.now(); S.season = estacaoId(); }
   updateHUD();
@@ -1210,8 +1220,9 @@ function init() {
   $('#btnMenu').onclick = () => { if (!uiBusy()) openMenu(); };
   $('#season').onclick = () => { if (!uiBusy()) openEstacao(); };
   $('#btnWallet').onclick = () => { if (!uiBusy()) openVisual(); };
+  $('#btnCel').onclick = () => { if (!uiBusy()) openCelular(); };
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) { }
-  addEventListener('visibilitychange', () => { if (document.hidden) save(); });
+  addEventListener('visibilitychange', () => { if (document.hidden) save(); else if (S && celularLiberado()) nlCarregar(); });
   addEventListener('pagehide', save);
   $('#modalWrap').addEventListener('click', e => { if (e.target.id === 'modalWrap') closeModal(); });
   requestAnimationFrame(loop);

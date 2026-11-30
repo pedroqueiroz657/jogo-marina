@@ -24,6 +24,9 @@ Fluxo: pegar processo na SEMA → (opcional) vistoria no 📍 → escolher a con
 - **Salário e visual:** a cada 2 pareceres cai um salário (R$ 3.500 a R$ 13.000, conforme o cargo), mais diárias de campo por vistoria fora de Fortaleza e combate a queimada. O dinheiro compra roupas, artesanato e penteados no **Mercado Central** e no **Brechó do Benfica** (cada compra lá dá +1 🌳), em Fortaleza. Catálogo e valores em `js/loja.js`.
 - **Lugares reais e cartões-postais:** Catedral, Theatro José de Alencar, Dragão do Mar, Praça do Ferreira, Ponte dos Ingleses (dá para andar nela), Iracema, jangadas e Farol do Mucuripe em Fortaleza; Pedra Furada, teleférico de Ubajara, falésias de Canoa Quebrada, Galinha Choca, Castanhão e Padre Cícero no interior. Cada visita mostra curiosidades reais e guarda um cartão-postal (menu ⚙️). Lista em `js/lugares.js`.
 - **Missões especiais (memórias da vida real):** a primeira, "Um dia no Rio Pacoti", leva a Marina com o Pedro de Fortaleza até a Foz do Rio Pacoti (Aquiraz): banho de rio, peixinhos, uvas e uma mensagem no fim. Completar abre o Álbum de memórias; só então os lugares reais viram lembranças. Código em `js/missoes.js`; a foto do retrato fica em `assets/pedro.jpg`.
+- **Segunda missão especial, "Pizza na Casa LDV" (28/11/2026):** abre depois do Rio Pacoti, com uma carta. O Pedro busca a Marina em casa (no bairro novo a oeste do Centro), eles chegam cedo na Casa LDV, começam pela torta de chocolate Rocher, conversam sobre a vida e chega a pizza de frango. Completar libera o celular 📱.
+- **Celular 📱 e "Nossos lugares" (integração com o [mapa de restaurantes](https://pedroqueiroz657.github.io/mapa-restaurantes/)):** os restaurantes do site viram fachadas no bairro novo de Fortaleza. Pelo celular dá para ver os lugares e as datas, **marcar um dia** (grava em `marcacoes` e o Pedro recebe o aviso no Telegram) e **avaliar** (grava em `avaliacoes`). As próximas datas entram na agenda. Sem internet, ou com o Supabase pausado, o jogo mostra a última cópia guardada no aparelho (`marina-ceara-lugares`). Código em `js/nossos-lugares.js`.
+- **O Pedro sempre por perto:** depois da missão da Casa LDV, ele fica na porta do restaurante do próximo encontro marcado (ou na Casa LDV). Tocando nele, a Marina conversa, chama ele para ir junto ("Vem comigo?") ou abre os lugares.
 - **Enquanto ela está fora:** mudas crescem, a brigada apaga focos e pode ter havido uma queimada (perda limitada).
 
 Para testar outra estação: `http://localhost:8000/?mes=3` (1 a 12).
@@ -45,7 +48,8 @@ js/mundo.js           estações, queimadas, mudas, processos gerados, fiscaliza
 js/loja.js            salário, diárias, Mercado Central, Brechó, guarda-roupa (catálogo de roupas)
 js/sprites.js         pixel art em alta resolução: Marina, moradores, árvores, prédios (tudo em código)
 js/lugares.js         pontos turísticos reais, curiosidades e cartões-postais
-js/missoes.js         missões especiais (Rio Pacoti com o Pedro) e álbum de memórias
+js/missoes.js         missões especiais (Rio Pacoti, Casa LDV), o Pedro fora das missões e álbum de memórias
+js/nossos-lugares.js  celular 📱: integração com o mapa de restaurantes (Supabase), fachadas no bairro novo
 js/game.js            mapa, chão em alta resolução (gerado em pedaços), movimento, diálogos, parecer, plantio, salvamento
 sw.js + manifest      permite instalar na tela de início e jogar offline
 tools/make-icons.js   gera os ícones PNG (node tools/make-icons.js)
