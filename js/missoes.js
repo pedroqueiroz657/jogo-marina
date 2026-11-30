@@ -296,6 +296,11 @@ function ldvPizza() {
       ml().etapa = 5; save(); sfx.ok();
       nlMontar(); updateHUD(); nlCarregar();
       openMemoriaLDV(true);
+      // quando ela fechar a memória, o Pedro entrega o celular
+      queue(() => falarPedro([
+        ['p', 'Ah, e toma: agora os nossos lugares estão no teu celular. Marca o próximo que eu apareço lá! 📱'],
+        ['m', 'Já tô de olho no próximo! 😄'],
+      ], () => toast('📱 Toque no <b>celular</b> no topo da tela para ver os nossos lugares', 5000)));
       setTimeout(() => { brilhoAlvo = 0; }, 1500);
     }), 1400);
   });

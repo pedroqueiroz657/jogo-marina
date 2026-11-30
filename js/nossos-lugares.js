@@ -216,7 +216,11 @@ function celularTasks(out) {
   }
   for (const m of nlParaAvaliar().slice(0, 2)) out.push({ icon: '⭐', txt: `Avaliar ${nlEsc(nlLugar(m.rid).nome)} no celular 📱`, where: `Fomos em ${nlFmtCurta(m.iso)}`, done: false, optional: true });
 }
-function celularHUD() { const b = $('#btnCel'); if (b) b.hidden = !celularLiberado(); }
+function celularHUD() {
+  const b = $('#btnCel'); if (!b) return;
+  b.hidden = !celularLiberado();
+  b.classList.toggle('novo', celularLiberado() && !S.celVisto);   // pulsa até ela abrir o celular pela 1ª vez
+}
 
 // ---------------------------------------------------------------------
 //  O celular
@@ -225,6 +229,7 @@ let cel = null;   // { tela, id, notas, msg }
 function openCelular(estado = { tela: 'home' }) {
   if (!celularLiberado()) return;
   cel = Object.assign({ msg: '' }, estado);
+  if (!S.celVisto) { S.celVisto = true; save(); celularHUD(); }
   const m = openModal(`<div class="cel">
       <div class="celTopo"><span id="celHora"></span><i></i><span>📶 🔋</span></div>
       <div class="celTela" id="celTela"></div>

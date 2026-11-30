@@ -46,7 +46,7 @@ function mundoDefaults() {
     dicaSalario: false, dicaBrecho: false, novidadeSalario: 0,
     postais: [],   // cartões-postais dos lugares visitados (js/lugares.js)
     missoes: {}, avisoPacoti: false,   // missões especiais (js/missoes.js)
-    avisoLDV: false, pedroSegue: false,   // missão da Casa LDV e o Pedro sempre por perto
+    avisoLDV: false, pedroSegue: false, celVisto: false,   // missão da Casa LDV, o Pedro sempre por perto, celular já aberto
     avaliadas: [],                     // ids das datas avaliadas pelo celular (js/nossos-lugares.js)
   };
 }

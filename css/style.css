@@ -341,3 +341,5 @@ body.desk #objetivo { bottom: 96px; }
 .celNota div { display: flex; flex: none; }
 .celNota button { border: 0; background: none; font-size: 26px; line-height: 1; padding: 2px; color: #ddd2bf; }
 .celNota button.on { color: #f2a312; }
+#btnCel.novo { animation: celPulsa 1.2s ease-in-out infinite; }
+@keyframes celPulsa { 0%, 100% { box-shadow: 0 3px 0 #c9bfa0, 0 0 0 0 rgba(255,122,176,.7); } 50% { box-shadow: 0 3px 0 #c9bfa0, 0 0 0 10px rgba(255,122,176,0); transform: scale(1.08); } }
